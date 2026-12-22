@@ -30,8 +30,11 @@ So every new contributor spends their first 20 minutes hunting for an undocument
 ## Quick start
 
 ```bash
-npx freshproof          # run it in any repo (Node 20.11+, git, bash)
+npx freshproof                          # from npm
+npx github:anshkatyan749-ui/freshproof  # or straight from GitHub
 ```
+
+Run it in any repo (Node 20.11+, git, bash).
 
 Or from source:
 
