@@ -1,0 +1,10 @@
+{
+  "name": "works-on-my-machine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny pricing app used to demo freshproof.",
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
+}

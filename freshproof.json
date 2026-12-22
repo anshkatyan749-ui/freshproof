@@ -1,0 +1,5 @@
+{
+  "steps": ["npm ci"],
+  "test": "npm test",
+  "timeoutSec": 300
+}

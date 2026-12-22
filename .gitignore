@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tgz
+.env
+.env.local
+.freshproof-tmp/
+coverage/
+.DS_Store
+Thumbs.db

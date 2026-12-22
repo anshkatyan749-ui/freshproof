@@ -1,0 +1,46 @@
+{
+  "name": "freshproof",
+  "version": "0.1.0",
+  "description": "Prove your project works from a fresh clone — before a new contributor finds out it doesn't.",
+  "keywords": [
+    "onboarding",
+    "readme",
+    "quickstart",
+    "ci",
+    "github-action",
+    "developer-experience",
+    "dx",
+    "agent-skill",
+    "works-on-my-machine"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "freshproof": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

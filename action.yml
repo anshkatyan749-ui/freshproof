@@ -1,0 +1,38 @@
+name: freshproof
+description: Prove a fresh clone works. Replays your README quickstart in a clean environment on every pull request.
+author: Ansh Katyan
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  steps:
+    description: Setup commands to run instead of the commands read from README (one per line)
+    required: false
+  test:
+    description: Test command to verify the clone (overrides auto-detection)
+    required: false
+  timeout:
+    description: Seconds allowed per step
+    required: false
+    default: "300"
+  comment:
+    description: Post or update a pull request comment with the result
+    required: false
+    default: "true"
+  fail-on-error:
+    description: Fail the job when the fresh clone fails
+    required: false
+    default: "true"
+
+outputs:
+  verdict:
+    description: verified, works-on-my-machine, broken, or setup-only
+  ok:
+    description: "true when the fresh clone passed"
+  duration-ms:
+    description: Time to green on a fresh clone, in milliseconds
+
+runs:
+  using: node20
+  main: dist/action.js
