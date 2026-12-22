@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freshproof — Prove your project works from a fresh clone</title>
+<meta name="description" content="Your tests pass on your machine. Do they pass on a fresh clone? freshproof replays your README quickstart in a clean copy and diagnoses every onboarding gap.">
+<meta name="theme-color" content="#080b0a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="freshproof">
+<meta property="og:title" content="freshproof — Your tests pass on your machine. Do they pass on a fresh clone?">
+<meta property="og:description" content="A zero-dependency CLI, GitHub Action, and agent skill that proves your project works from a fresh clone — and tells you exactly why it doesn't.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="freshproof — Prove your project works from a fresh clone">
+<meta name="twitter:description" content="Replay your README quickstart in a clean copy, run your tests, and diagnose exactly what a new contributor would be missing.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTgiIGZpbGw9IiM3M2U4YTYiLz48cGF0aCBkPSJNMjAgMTd2MjEuNUE0LjUgNC41IDAgMCAwIDI0LjUgNDNINDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3MTQwZCIgc3Ryb2tlLXdpZHRoPSI0LjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTI1LjYgMzIuOGw3LjggNy44IDE2LTE5IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzE0MGQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#080b0a;
+  --ink-2:#0b100e;
+  --ink-3:#0f1513;
+  --text:#eef3ee;
+  --text-soft:#cbd6ce;
+  --muted:#9faca4;
+  --faint:#85928a;
+  --green:#6fe7a3;
+  --green-bright:#8bf1b8;
+  --green-ink:#04150c;
+  --amber:#f4c45c;
+  --coral:#ff8b7e;
+  --cold:#8ecdf5;
+  --line:rgba(230,240,232,.11);
+  --line-strong:rgba(230,240,232,.19);
+  --line-soft:rgba(230,240,232,.07);
+  --font-sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Cascadia Code","Cascadia Mono",Consolas,"Liberation Mono",Menlo,monospace;
+  --nav-h:68px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(1100px 640px at 84% -8%,rgba(111,231,163,.13),transparent 62%),
+    radial-gradient(900px 560px at 2% 16%,rgba(244,196,92,.05),transparent 60%),
+    radial-gradient(1000px 700px at 55% 112%,rgba(111,231,163,.065),transparent 64%),
+    linear-gradient(rgba(233,244,235,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(233,244,235,.03) 1px,transparent 1px);
+  background-size:auto,auto,auto,56px 56px,56px 56px;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+ul[class],ol[class]{list-style:none;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{display:block}
+[hidden]{display:none!important}
+::selection{background:rgba(111,231,163,.28);color:#fff}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:16px;top:-70px;z-index:100;background:var(--green);color:var(--green-ink);font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;transition:top .18s ease}
+.skip-link:focus{top:12px}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(22px,4.4vw,48px)}
+code{font-family:var(--font-mono);font-size:.86em;letter-spacing:-.01em}
+p code,li code,h3 code,.section-lead code,.faq-answer code,.quiet-note code,.agent-copy code,.doctor-copy code,.find-card p code{
+  font-size:.85em;
+  padding:.14em .36em;
+  border-radius:5px;
+  background:rgba(233,244,235,.06);
+  border:1px solid rgba(233,244,235,.075);
+  color:#dbe8de;
+  white-space:nowrap;
+}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(8,11,10,.74);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease}
+.site-header.is-scrolled{background:rgba(8,11,10,.92);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:var(--nav-h)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:18px;font-weight:700;letter-spacing:-.045em;color:var(--text);flex:none;border-radius:8px}
+.brand:hover{color:var(--text)}
+.logo-mark{width:30px;height:30px;flex:none;filter:drop-shadow(0 4px 12px rgba(111,231,163,.22))}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:4px}
+.nav-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--muted);letter-spacing:-.005em;transition:color .2s ease,background .2s ease;white-space:nowrap}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.045)}
+.nav-gh{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line-strong);background:rgba(255,255,255,.035);color:var(--text);font-size:13px;font-weight:600;transition:border-color .2s ease,background .2s ease,color .2s ease;white-space:nowrap}
+.nav-gh svg{width:15px;height:15px;color:var(--muted);transition:color .2s ease}
+.nav-gh:hover{border-color:rgba(111,231,163,.4);background:rgba(111,231,163,.08);color:var(--text)}
+.nav-gh:hover svg{color:var(--green)}
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--green),var(--amber));transform:scaleX(0);transform-origin:0 50%;pointer-events:none;opacity:.9}
+
+/* Shared type */
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;color:var(--muted)}
+.eyebrow .idx{color:var(--green)}
+.eyebrow .rule{width:26px;height:1px;background:var(--line-strong);flex:none}
+.eyebrow-dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(111,231,163,.12);flex:none}
+.eyebrow-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(111,231,163,.35);animation:pulse 2.8s ease-out infinite}
+h2{font-size:clamp(2.05rem,3.9vw,3.35rem);line-height:1.05;letter-spacing:-.042em;font-weight:600;color:var(--text);text-wrap:balance}
+h2 em{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.03em;letter-spacing:-.02em;color:var(--green);white-space:nowrap}
+.section{position:relative;padding:clamp(76px,8.5vw,120px) 0;border-top:1px solid var(--line-soft)}
+.section--demo{background:linear-gradient(180deg,rgba(10,15,13,.72),rgba(8,11,10,0))}
+.section-head{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px clamp(32px,6vw,72px);align-items:end;margin-bottom:clamp(34px,4.6vw,52px)}
+.section-head h2{max-width:15ch}
+.section-head--stack{display:block;max-width:760px}
+.section-head--stack h2{max-width:18ch}
+.section-lead{color:var(--muted);font-size:clamp(.98rem,1.15vw,1.05rem);line-height:1.72;max-width:46ch;justify-self:end}
+
+/* Buttons, command bars, copy */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:11px;font-size:14.5px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
+.btn-primary{background:var(--green);color:var(--green-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 12px 34px rgba(111,231,163,.2)}
+.btn-primary:hover{background:var(--green-bright);color:var(--green-ink);transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 40px rgba(111,231,163,.26)}
+.btn-primary:hover svg{transform:translate(2px,-2px)}
+.btn-secondary{color:var(--text);border:1px solid var(--line-strong);background:rgba(255,255,255,.025)}
+.btn-secondary:hover{border-color:rgba(111,231,163,.4);background:rgba(111,231,163,.07);color:var(--text)}
+.btn-secondary:hover svg{transform:translateY(2px)}
+.cmd-bar{display:flex;align-items:center;gap:12px;width:min(100%,430px);padding:7px 8px 7px 16px;margin-bottom:18px;border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018)),rgba(7,11,10,.8);box-shadow:0 14px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.045)}
+.cmd-prompt{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--green);user-select:none;flex:none}
+.cmd-bar code{flex:1;min-width:0;font-family:var(--font-mono);font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:#f3f8f4;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.cmd-bar code::-webkit-scrollbar{display:none}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:var(--text);font-family:var(--font-mono);font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;flex:none;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.copy-btn:hover{background:rgba(111,231,163,.12);border-color:rgba(111,231,163,.35)}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn svg{width:14px;height:14px;flex:none}
+.copy-btn .icon-check{display:none}
+.copy-btn.is-copied{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.copy-btn.is-copied .icon-copy{display:none}
+.copy-btn.is-copied .icon-check{display:block}
+.copy-btn.is-failed{border-color:rgba(255,139,126,.5);color:#ffc2ba}
+.copy-btn--icon{width:34px;min-height:34px;padding:0}
+
+/* Hero */
+.hero{position:relative;padding:clamp(44px,5.2vw,64px) 0 clamp(68px,7.5vw,92px);overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(111,231,163,.14),transparent 66%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-180px;bottom:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(244,196,92,.07),transparent 66%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,4.8vw,72px);align-items:center}
+.hero-copy{padding-top:2px}
+.hero-h1{margin-bottom:22px;font-size:clamp(2.45rem,4.35vw,4.05rem);line-height:1.03;letter-spacing:-.052em;font-weight:700;color:var(--text);text-wrap:balance}
+.hero-h1 .h1-line{display:block}
+.hero-h1 .h1-line + .h1-line{margin-top:.09em}
+.hero-h1 em{position:relative;display:inline-block;font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:1.04em;line-height:1;letter-spacing:-.025em;color:var(--green);white-space:nowrap}
+.scribble{position:absolute;left:2%;bottom:-.19em;width:96%;height:.2em;overflow:visible;pointer-events:none}
+.scribble path{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;animation:draw 1s var(--ease) .55s forwards}
+.lede{margin-bottom:24px;max-width:50ch;color:var(--text-soft);font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.68}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.02em;color:var(--muted)}
+.hero-facts li{display:inline-flex;align-items:center;gap:8px}
+.hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(111,231,163,.12);flex:none}
+.hero-visual{width:100%;max-width:500px;margin-left:auto}
+.seal-stage{position:relative;aspect-ratio:1/.94;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:
+  radial-gradient(70% 65% at 58% 44%,rgba(111,231,163,.14),transparent 70%),
+  linear-gradient(160deg,rgba(255,255,255,.045),transparent 45%),
+  repeating-linear-gradient(0deg,rgba(233,244,235,.035) 0 1px,transparent 1px 36px),
+  repeating-linear-gradient(90deg,rgba(233,244,235,.035) 0 1px,transparent 1px 36px),
+  #0b100e;
+  box-shadow:0 34px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
+.seal-svg{position:absolute;left:50%;top:45%;width:80%;height:auto;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 22px 44px rgba(0,0,0,.38))}
+.seal-rotor{transform-origin:210px 210px;transform-box:view-box;animation:seal-spin 90s linear infinite}
+.seal-ring-text{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:2.4px;fill:#7fe9ad}
+.seal-kicker{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:2.6px;fill:#9faca4}
+.seal-word{font-family:var(--font-mono);font-size:17px;font-weight:700;letter-spacing:-.6px;fill:#f1f6f2}
+.seal-sub{font-family:var(--font-mono);font-size:8.5px;font-weight:600;letter-spacing:1.9px;fill:#85928a}
+.seal-check{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .85s var(--ease) .45s forwards;filter:drop-shadow(0 0 14px rgba(111,231,163,.35))}
+.float-chip{position:absolute;display:flex;flex-direction:column;gap:5px;padding:10px 13px 10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(9,14,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);font-family:var(--font-mono);line-height:1.2}
+.float-chip--warm{top:22px;left:22px}
+.float-chip--cold{right:20px;bottom:56px}
+.fc-top{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.fc-top--good{color:var(--green)}
+.fc-top .fc-arrow{color:var(--faint);font-weight:500}
+.fc-val{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text);white-space:nowrap}
+.fc-check{color:var(--green);font-weight:700}
+.fc-time{color:var(--muted);font-weight:500}
+.seal-caption{position:absolute;left:22px;bottom:20px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+
+/* Demo terminal */
+.demo-shell{position:relative}
+.demo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.tabs{display:inline-flex;padding:4px;gap:4px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.01em;min-height:38px;padding:0 14px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:#18211d;color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.25)}
+.tab:focus-visible{outline-offset:-2px}
+.tab-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.tab-dot--bad{background:var(--coral);box-shadow:0 0 0 3px rgba(255,139,126,.15)}
+.tab-dot--good{background:var(--green);box-shadow:0 0 0 3px rgba(111,231,163,.15)}
+.demo-meta{font-family:var(--font-mono);font-size:11px;color:var(--faint)}
+.demo-meta code{color:var(--muted);font-size:1em}
+.terminal{border-radius:18px;border:1px solid rgba(233,244,235,.13);background:#080b0a;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.03);overflow:hidden}
+.terminal-bar{display:flex;align-items:center;gap:12px;height:46px;padding:0 18px;border-bottom:1px solid rgba(233,244,235,.09);background:linear-gradient(180deg,#151b18,#101512)}
+.traffic{display:flex;gap:8px;flex:0 0 auto}
+.traffic span{display:block;width:11px;height:11px;border-radius:50%}
+.traffic span:nth-child(1){background:#ff5f57}
+.traffic span:nth-child(2){background:#febc2e}
+.traffic span:nth-child(3){background:#28c840}
+.terminal-title{flex:1;min-width:0;text-align:center;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.terminal-shell{flex:0 0 auto;font-family:var(--font-mono);font-size:9.5px;font-weight:600;color:var(--faint);padding:3px 7px;border:1px solid var(--line);border-radius:5px;letter-spacing:.08em;text-transform:uppercase}
+.terminal-body{overflow-x:auto;padding:24px 26px 26px;scrollbar-color:rgba(111,231,163,.3) transparent;scrollbar-width:thin}
+.terminal-body:focus-visible{outline-offset:-3px}
+.term-pre{margin:0;width:max-content;min-width:100%;font-family:var(--font-mono);font-size:13.5px;line-height:1.68;color:#d7e0da;white-space:pre;tab-size:2;font-variant-ligatures:none;-webkit-font-smoothing:auto}
+.term-pre::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:.28em;vertical-align:text-bottom;background:var(--green);animation:blink 1.15s steps(1,end) infinite}
+.t-brand{color:var(--green);font-weight:700}
+.t-dim{color:#8b9890}
+.t-faint{color:#75827a}
+.t-warn{color:var(--amber)}
+.t-path{color:#d7e5dc}
+.t-str{color:var(--green)}
+.t-tag{font-weight:700}
+.t-warm{color:var(--amber)}
+.t-cold{color:var(--cold)}
+.t-ok{color:var(--green);font-weight:700}
+.t-bad{color:var(--coral)}
+.t-bad-soft{color:#ffb4ab}
+.t-ok-soft{color:#a4f0c4}
+.t-cmd{color:#f2f6f3;font-weight:600}
+.t-dur{color:#93a098}
+.t-muted{color:#98a59d}
+.t-step{color:#8b9890}
+.t-exit{color:var(--coral);font-weight:600}
+.t-verdict{font-weight:700}
+.t-verdict--bad{color:var(--coral)}
+.t-verdict--ok{color:var(--green)}
+.t-head,.t-fix-head{color:#f3f7f4;font-weight:700}
+.t-strong{color:#ffc4bd;font-weight:600}
+.t-label{color:#eef3ee;font-weight:600}
+.t-code{color:#b9edcd}
+.t-fix-num{color:var(--green);font-weight:700}
+.t-body{color:#b9c5bd}
+.demo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin-top:14px;font-family:var(--font-mono);font-size:10.5px;color:var(--faint)}
+.demo-legend{display:flex;flex-wrap:wrap;gap:8px 18px}
+.legend-item{display:inline-flex;align-items:center;gap:7px}
+.legend-swatch{width:8px;height:8px;border-radius:2px;flex:none}
+.legend-swatch--warm{background:var(--amber)}
+.legend-swatch--cold{background:var(--cold)}
+.legend-swatch--ok{background:var(--green)}
+.legend-swatch--bad{background:var(--coral)}
+.scroll-hint{display:none;align-items:center;gap:6px;color:var(--muted)}
+
+/* Problem */
+.problem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,84px);align-items:center}
+.problem-copy h2{margin-bottom:22px}
+.problem-copy p{color:var(--muted);font-size:1.02rem;line-height:1.76;margin-bottom:16px}
+.problem-copy .lede{color:var(--text-soft);font-size:clamp(1.06rem,1.45vw,1.2rem);line-height:1.68;max-width:48ch}
+.pull{margin-top:26px;padding-left:18px;border-left:2px solid var(--green);font-family:var(--font-serif);font-style:italic;font-size:clamp(1.22rem,1.8vw,1.48rem);line-height:1.42;color:#e8efe9!important}
+.gap-board{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.28)}
+.gap-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:10px;padding:15px 20px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.gap-head span:nth-child(2){visibility:hidden}
+.gap-row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:10px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.gap-side{display:flex;align-items:center;gap:9px;min-width:0;line-height:1.4}
+.gap-mark{width:19px;height:19px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700}
+.gap-mark--warm{background:rgba(244,196,92,.11);color:var(--amber);border:1px solid rgba(244,196,92,.25)}
+.gap-mark--cold{background:rgba(255,139,126,.1);color:var(--coral);border:1px solid rgba(255,139,126,.22)}
+.gap-mark--neutral{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.gap-text{min-width:0;color:#d3ddd6}
+.gap-text code{font-family:var(--font-mono);font-size:11.5px;padding:1px 5px;border-radius:4px;background:rgba(233,244,235,.06);border:1px solid rgba(233,244,235,.07);color:#e3eee6;white-space:nowrap}
+.gap-arrow{text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.gap-outcome{display:flex;flex-wrap:wrap;gap:8px 20px;padding:15px 20px;background:rgba(255,139,126,.055);border-top:1px solid rgba(255,139,126,.14);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;color:#ffc1b9}
+
+/* How it works */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.step{position:relative;display:flex;flex-direction:column;min-height:272px;padding:24px 22px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012) 70%);overflow:hidden;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.step::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(111,231,163,.7),transparent);opacity:0;transition:opacity .25s ease}
+.step:hover{transform:translateY(-3px);border-color:rgba(111,231,163,.26);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015) 70%)}
+.step:hover::before{opacity:1}
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.step-num{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--green)}
+.step-icon{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:rgba(255,255,255,.03);color:var(--green)}
+.step-icon svg{width:19px;height:19px}
+.step:nth-child(1) .step-icon{color:var(--amber)}
+.step:nth-child(2) .step-icon{color:var(--cold)}
+.step:nth-child(3) .step-icon{color:var(--green)}
+.step:nth-child(4) .step-icon{color:var(--coral)}
+.step h3{font-size:1.16rem;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.step p{color:var(--muted);font-size:.93rem;line-height:1.66;margin-bottom:18px}
+.step-tag{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(233,244,235,.1);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.03em;color:var(--faint)}
+.quiet-note{display:flex;align-items:flex-start;gap:12px;margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(111,231,163,.045);color:#c8d6cc;font-size:.93rem;line-height:1.65}
+.quiet-note svg{width:18px;height:18px;flex:none;margin-top:.18em;color:var(--green)}
+
+/* What it finds */
+.finds-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.find-card{display:flex;flex-direction:column;padding:22px 20px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.01));transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.find-card:hover{transform:translateY(-2px);border-color:rgba(111,231,163,.26);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014))}
+.find-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.find-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid}
+.find-icon svg{width:17px;height:17px}
+.find-icon--coral{color:#ffa69d;background:rgba(255,139,126,.08);border-color:rgba(255,139,126,.2)}
+.find-icon--amber{color:#f6cf7c;background:rgba(244,196,92,.08);border-color:rgba(244,196,92,.2)}
+.find-icon--cold{color:#a4d8f7;background:rgba(142,205,245,.08);border-color:rgba(142,205,245,.2)}
+.find-icon--green{color:#8cebb4;background:rgba(111,231,163,.08);border-color:rgba(111,231,163,.2)}
+.find-index{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
+.find-card h3{font-size:1.02rem;line-height:1.3;font-weight:600;letter-spacing:-.015em;margin-bottom:8px;text-wrap:balance}
+.find-card p{color:var(--muted);font-size:.89rem;line-height:1.64;margin-bottom:18px}
+.find-signal{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(233,244,235,.1);display:flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10.5px;color:var(--faint);line-height:1.45}
+.find-signal::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75;flex:none}
+.finds-foot{margin-top:22px;color:var(--muted);font-size:.93rem;line-height:1.7;max-width:88ch}
+
+/* CI */
+.ci-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ci-copy h2{margin-bottom:20px}
+.ci-copy > p{color:var(--muted);font-size:1.02rem;line-height:1.76;margin-bottom:22px}
+.check-list{display:grid;gap:12px;margin-bottom:24px}
+.check-list li{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;line-height:1.55;color:#ced9d1}
+.check-list svg{width:17px;height:17px;flex:none;margin-top:.2em;color:var(--green)}
+.ci-scaffold{font-family:var(--font-mono);font-size:11px;line-height:1.8;color:var(--faint)}
+.ci-scaffold code{font-family:var(--font-mono);font-size:10.5px;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#d3e2d8;white-space:nowrap}
+.code-window{border:1px solid var(--line-strong);border-radius:18px;background:#090d0c;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04)}
+.code-head{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121815,#0e1311)}
+.code-head .file-icon{width:16px;height:16px;flex:none;color:var(--green)}
+.code-head .file-name{flex:1;min-width:0;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code-head .copy-btn{min-height:34px;padding:0 10px}
+.code-scroll{overflow-x:auto;padding:20px 22px 22px;scrollbar-color:rgba(111,231,163,.3) transparent;scrollbar-width:thin}
+.code-scroll pre{margin:0;width:max-content;min-width:100%}
+.code-scroll code{display:block;font-family:var(--font-mono);font-size:12.5px;line-height:1.72;color:#dbe5de;white-space:pre;tab-size:2;font-variant-ligatures:none}
+.y-key{color:#9fd9f5}
+.y-val{color:#eef4ef}
+.y-str{color:#f4cd7a}
+.y-use{color:#8cebb4}
+.y-punc{color:#7e8b83}
+
+/* Agents */
+.agents-panel{position:relative;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,48px);overflow:hidden;background:
+  radial-gradient(70% 90% at 92% 8%,rgba(111,231,163,.12),transparent 60%),
+  linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 55%),
+  #0b100e;
+  box-shadow:0 34px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.agents-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(233,244,235,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(233,244,235,.03) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 80% 20%,#000,transparent 70%)}
+.agents-grid{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,4.5vw,56px);align-items:center}
+.agent-copy h2{margin-bottom:18px}
+.agent-copy > p{color:var(--muted);font-size:1.02rem;line-height:1.76;margin-bottom:18px}
+.skill-paths{margin:18px 0 20px;border:1px solid var(--line);border-radius:12px;background:rgba(5,9,8,.55);overflow:hidden}
+.skill-path{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line-soft);font-family:var(--font-mono);font-size:11.5px;color:#cfe0d5;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.skill-path::-webkit-scrollbar{display:none}
+.skill-path:last-child{border-bottom:0}
+.skill-path .tick{width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+.agent-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.agent-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03);font-family:var(--font-mono);font-size:11px;color:#cbd8cf;white-space:nowrap}
+.chip-mark{width:7px;height:7px;flex:none;background:var(--green)}
+.chip-mark--amber{background:var(--amber);border-radius:50%}
+.chip-mark--cold{background:var(--cold);transform:rotate(45deg)}
+.chip-mark--coral{background:var(--coral);border-radius:2px}
+.chip-mark--green{background:var(--green);border-radius:50%}
+.chip-mark--neutral{background:var(--faint);border-radius:50%}
+.loop-card{border:1px solid var(--line-strong);border-radius:18px;background:rgba(8,12,10,.72);padding:clamp(20px,2.6vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.loop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.loop-head .eyebrow{margin:0;color:var(--green);font-size:10.5px}
+.loop-head svg{width:18px;height:18px;color:var(--green)}
+.loop-step{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.loop-step:last-child{padding-bottom:0}
+.loop-step::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:1px;background:linear-gradient(180deg,rgba(111,231,163,.35),rgba(111,231,163,.06))}
+.loop-step:last-child::before{display:none}
+.loop-num{width:34px;height:34px;border-radius:50%;border:1px solid rgba(111,231,163,.3);background:rgba(111,231,163,.08);display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--green)}
+.loop-step h3{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+.loop-step p{color:var(--muted);font-size:.9rem;line-height:1.64}
+.loop-quote{display:flex;align-items:center;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--font-serif);font-style:italic;font-size:1.18rem;line-height:1.4;color:#e7efe9}
+.loop-quote svg{width:18px;height:18px;flex:none;color:var(--green)}
+
+/* Doctor */
+.doctor-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.doctor-copy h2{margin-bottom:20px}
+.doctor-copy > p{color:var(--muted);font-size:1.02rem;line-height:1.76;margin-bottom:18px}
+.check-chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 22px}
+.check-chips li{font-family:var(--font-mono);font-size:10.5px;color:#c6d4ca;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 9px;border-radius:7px}
+.doctor-strict{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-radius:12px;background:rgba(244,196,92,.06);border:1px solid rgba(244,196,92,.2);color:#e9d6ad;font-size:.92rem;line-height:1.65}
+.doctor-strict svg{width:17px;height:17px;flex:none;margin-top:.22em;color:var(--amber)}
+.doctor-strict code{font-family:var(--font-mono);font-size:.86em;padding:1px 5px;border-radius:4px;background:rgba(244,196,92,.1);border:1px solid rgba(244,196,92,.18);color:#f6d996;white-space:nowrap}
+.doctor-card{border:1px solid var(--line-strong);border-radius:22px;padding:clamp(20px,3vw,30px);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),#0a0f0d;box-shadow:0 34px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.doctor-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.doctor-kicker{display:block;margin-bottom:6px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.doctor-head h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.doctor-repo{display:block;margin-top:5px;font-family:var(--font-mono);font-size:10.5px;color:var(--faint)}
+.score-ring{--pct:71;position:relative;width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--pct) * 1%),rgba(233,244,235,.09) 0);box-shadow:0 0 30px rgba(111,231,163,.12)}
+.score-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#0b100e;border:1px solid rgba(233,244,235,.06)}
+.score-inner{position:relative;text-align:center;line-height:1}
+.score-percent{display:block;font-family:var(--font-mono);font-size:1.35rem;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+.score-frac{display:block;margin-top:4px;font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.doctor-list{display:grid}
+.doctor-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line-soft)}
+.doctor-item:first-child{border-top:0}
+.doctor-badge{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;margin-top:1px;font-family:var(--font-mono);font-size:10px;font-weight:700}
+.doctor-badge--ok{color:var(--green);background:rgba(111,231,163,.1);border:1px solid rgba(111,231,163,.22)}
+.doctor-badge--warn{color:var(--amber);background:rgba(244,196,92,.1);border:1px solid rgba(244,196,92,.24)}
+.doctor-body{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px}
+.doctor-body strong{min-width:108px;font-size:.92rem;font-weight:600;color:var(--text)}
+.doctor-body span{font-family:var(--font-mono);font-size:10.5px;line-height:1.55;color:var(--muted)}
+.doctor-item--warn .doctor-body span{color:#e8cfa0}
+.doctor-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:10.5px;color:var(--faint)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px);align-items:start}
+.faq-side{position:sticky;top:100px}
+.faq-side h2{margin-bottom:18px}
+.faq-side p{color:var(--muted);line-height:1.72;margin-bottom:20px;max-width:34ch}
+.faq-source{display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;border-bottom:1px solid rgba(111,231,163,.3);font-family:var(--font-mono);font-size:11.5px;color:var(--green)}
+.faq-source svg{width:13px;height:13px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:21px 0;cursor:pointer;list-style:none;font-size:clamp(1.02rem,1.4vw,1.14rem);font-weight:600;letter-spacing:-.015em;color:var(--text);transition:color .2s ease}
+.faq-item summary:hover{color:var(--green)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-toggle{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--muted);transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+.faq-toggle svg{width:13px;height:13px}
+.faq-item[open] .faq-toggle{transform:rotate(45deg);background:rgba(111,231,163,.12);color:var(--green);border-color:rgba(111,231,163,.3)}
+.faq-answer{padding:0 48px 22px 0;max-width:64ch;color:var(--muted);font-size:.96rem;line-height:1.74}
+
+/* Footer */
+.site-footer{position:relative;padding:clamp(48px,6vw,72px) 0 28px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(111,231,163,.025))}
+.footer-top{display:grid;grid-template-columns:1.35fr .75fr .95fr 1.05fr;gap:32px clamp(24px,4vw,48px);padding-bottom:42px;border-bottom:1px solid var(--line-soft)}
+.footer-brand p{margin-top:16px;max-width:34ch;color:var(--muted);font-size:.95rem;line-height:1.68}
+.footer-col-title{margin-bottom:14px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.footer-links{display:grid;gap:10px;font-size:.93rem;color:#c7d3cb}
+.footer-links a{transition:color .2s ease}
+.footer-links a:hover{color:var(--green)}
+.footer-run-note{margin-bottom:12px;color:var(--muted);font-size:.9rem;line-height:1.6}
+.footer-cmd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:240px;padding:5px 5px 5px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03)}
+.footer-cmd code{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text);white-space:nowrap}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding-top:24px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;color:var(--faint)}
+.footer-tagline .green{color:var(--green)}
+
+/* Reveal + motion */
+.js .reveal{opacity:0;transform:translateY(16px)}
+.js .reveal.is-visible{opacity:1;transform:translateY(0);transition:opacity .65s var(--ease) var(--d,0ms),transform .65s var(--ease) var(--d,0ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes seal-spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,54%{opacity:1}55%,100%{opacity:0}}
+@keyframes pulse{0%{transform:scale(.7);opacity:.8}75%,100%{transform:scale(1.9);opacity:0}}
+
+/* Responsive */
+@media (max-width:1080px){
+  .steps,.finds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{min-height:236px}
+}
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-copy{max-width:720px}
+  .hero-visual{max-width:470px;margin:0 auto}
+  .problem-grid,.ci-grid,.agents-grid,.doctor-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .problem-copy{max-width:680px}
+  .gap-board{max-width:620px}
+  .ci-copy,.doctor-copy{max-width:680px}
+  .faq-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .faq-side{position:static}
+  .faq-side p{max-width:52ch}
+}
+@media (max-width:920px){
+  html{scroll-padding-top:116px}
+  .nav{height:auto;min-height:60px;flex-wrap:wrap;gap:0 14px;padding-top:10px}
+  .nav-links{order:3;flex-basis:100%;margin:2px 0 0;gap:2px;overflow-x:auto;padding:4px 0 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{min-height:34px;padding:0 10px;font-size:13px}
+  .nav-gh{margin-left:auto;min-height:36px;padding:0 12px}
+  .section-head{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  .section-head h2{max-width:18ch}
+  .section-lead{justify-self:start;max-width:52ch}
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .section{padding:68px 0}
+  .hero{padding:36px 0 64px}
+  .demo-meta{display:none}
+  .scroll-hint{display:inline-flex}
+  .terminal-body{padding:18px 16px 20px}
+  .term-pre{font-size:12.5px;line-height:1.7}
+  .terminal-bar{height:42px;padding:0 14px}
+  .demo-toolbar{margin-bottom:10px}
+  .tab{min-height:40px;padding:0 12px}
+  .faq-answer{padding-right:0}
+  .footer-top{gap:28px 24px}
+}
+@media (max-width:600px){
+  .steps,.finds-grid{grid-template-columns:minmax(0,1fr)}
+  .find-card{padding:20px 18px 18px}
+  .step{min-height:0;padding:22px 20px 20px}
+  .cmd-bar{gap:8px;padding-left:12px;padding-right:6px}
+  .cmd-bar code{font-size:13.5px}
+  .agents-panel .cmd-bar .copy-label{display:none}
+  .agents-panel .cmd-bar .copy-btn{width:36px;padding:0}
+  .hero-actions{align-items:stretch}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-h1{letter-spacing:-.045em}
+  .hero-visual{max-width:400px}
+  .float-chip{padding:8px 10px;gap:4px}
+  .float-chip--warm{top:14px;left:14px}
+  .float-chip--cold{right:12px;bottom:46px}
+  .fc-top{font-size:8.5px;letter-spacing:.09em}
+  .fc-val{font-size:11px;gap:5px}
+  .seal-caption{left:14px;bottom:14px;font-size:8.5px;letter-spacing:.05em}
+  .seal-svg{width:78%;top:44%}
+  .gap-head,.gap-row{padding-left:15px;padding-right:15px}
+  .gap-row{font-size:12.5px;gap:8px;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}
+  .gap-head{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:8px;font-size:9px;letter-spacing:.08em}
+  .gap-outcome{padding:13px 15px;font-size:10px}
+  .doctor-head{align-items:flex-start;gap:12px}
+  .score-ring{width:80px;height:80px}
+  .score-percent{font-size:1.15rem}
+  .doctor-body strong{min-width:96px}
+  .footer-top{grid-template-columns:minmax(0,1fr)}
+  .footer-brand{grid-column:auto}
+  .footer-cmd{max-width:100%}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .code-scroll{padding:16px 16px 18px}
+  .code-head{padding-left:14px}
+  .agents-panel{border-radius:20px}
+  .loop-step{grid-template-columns:30px minmax(0,1fr);gap:12px}
+  .loop-num{width:30px;height:30px}
+  .loop-step::before{left:14px;top:30px}
+}
+@media (max-width:380px){
+  .cmd-bar{gap:6px;padding-left:10px;padding-right:5px}
+  .cmd-prompt{font-size:12px}
+  .cmd-bar code{font-size:12.5px}
+  .cmd-bar .copy-btn{padding:0 9px}
+  .agents-panel .cmd-bar .copy-btn{width:34px;padding:0}
+  .agents-panel .cmd-bar code{font-size:12px}
+  .hero-h1{font-size:2.28rem}
+  .brand{font-size:17px}
+  .nav-gh{padding:0 10px}
+  .seal-caption{font-size:8px}
+  .float-chip--cold{right:8px;bottom:42px}
+  .float-chip--warm{top:10px;left:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  .js .reveal{opacity:1;transform:none}
+  .scribble path,.seal-check{stroke-dashoffset:0;animation:none}
+  .seal-rotor{animation:none}
+  .term-pre::after{animation:none;opacity:.55}
+  .eyebrow-dot::after{animation:none;opacity:0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="freshproof home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="#73e8a6"/>
+        <path d="M10 8.5v10.7a2.3 2.3 0 0 0 2.3 2.3h9.8" fill="none" stroke="#07140d" stroke-width="2.3" stroke-linecap="round" opacity=".65"/>
+        <path d="M12.8 16.4l3.9 3.9 8-9.5" fill="none" stroke="#07140d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>freshproof</span>
+    </a>
+    <div class="nav-links">
+      <a href="#demo">Demo</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#ci">CI</a>
+      <a href="#agents">Agents</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-gh" href="https://github.com/anshkatyan749-ui/freshproof" target="_blank" rel="noopener noreferrer" aria-label="freshproof on GitHub (opens in new tab)">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+      <span>GitHub</span>
+    </a>
+  </nav>
+  <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Open source · zero-dependency CLI</p>
+        <h1 class="hero-h1" id="hero-title">
+          <span class="h1-line">Your tests pass on your machine.</span>
+          <span class="h1-line">Do they pass on a <em>fresh clone?<svg class="scribble" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8.6C38 3.4 67 10.2 103 5.6 137 1.2 168 9.2 217 4.4" pathLength="1"/></svg></em></span>
+        </h1>
+        <p class="lede">freshproof replays your README quickstart in a clean copy of your repo — no <code>.env</code>, no <code>node_modules</code>, no shell exports — then tells you exactly why a new contributor would get stuck.</p>
+        <div class="cmd-bar">
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code id="install-cmd">npx freshproof</code>
+          <button class="copy-btn" type="button" data-copy-target="install-cmd" aria-label="Copy install command">
+            <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="5.2" width="8" height="8" rx="1.8"/><path d="M3.4 10.6V4.9A1.9 1.9 0 0 1 5.3 3h5.3"/></svg>
+            <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/anshkatyan749-ui/freshproof" target="_blank" rel="noopener noreferrer">
+            View on GitHub
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a class="btn btn-secondary" href="#demo">
+            Try the demo
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v9M4.5 9L8 12.5 11.5 9"/></svg>
+          </a>
+        </div>
+        <ul class="hero-facts" aria-label="At a glance">
+          <li>Node 20.11+</li>
+          <li>No config</li>
+          <li>No API key</li>
+          <li>Runs locally</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="seal-stage">
+          <svg class="seal-svg" viewBox="0 0 420 420" focusable="false">
+            <defs>
+              <radialGradient id="seal-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#6fe7a3" stop-opacity=".16"/>
+                <stop offset="62%" stop-color="#6fe7a3" stop-opacity=".05"/>
+                <stop offset="100%" stop-color="#6fe7a3" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="seal-check" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#b5f7d1"/>
+                <stop offset="100%" stop-color="#4ddc8c"/>
+              </linearGradient>
+              <path id="seal-ring-path" d="M 60 210 a 150 150 0 1 1 300 0 a 150 150 0 1 1 -300 0" fill="none"/>
+            </defs>
+            <circle cx="210" cy="210" r="198" fill="url(#seal-halo)"/>
+            <g class="seal-rotor">
+              <circle cx="210" cy="210" r="169" fill="none" stroke="rgba(111,231,163,.18)" stroke-width="1"/>
+              <circle cx="210" cy="210" r="161" fill="none" stroke="rgba(111,231,163,.26)" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round"/>
+              <text class="seal-ring-text">
+                <textPath href="#seal-ring-path" startOffset="0" textLength="930" lengthAdjust="spacing">FRESH CLONE · VERIFIED · FRESH CLONE · VERIFIED · FRESH CLONE · VERIFIED · FRESH CLONE · VERIFIED ·</textPath>
+              </text>
+            </g>
+            <circle cx="210" cy="210" r="128" fill="none" stroke="rgba(233,244,235,.1)" stroke-width="1"/>
+            <circle cx="210" cy="210" r="112" fill="#0a110d" fill-opacity=".84" stroke="rgba(111,231,163,.3)" stroke-width="1.2"/>
+            <g stroke="rgba(111,231,163,.45)" stroke-width="1.2" stroke-linecap="round">
+              <path d="M210 33v10M210 377v10M33 210h10M377 210h10"/>
+            </g>
+            <text x="210" y="156" text-anchor="middle" class="seal-kicker">ONBOARDING</text>
+            <path class="seal-check" d="M178 208l23 23 45-51" pathLength="1" fill="none" stroke="url(#seal-check)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="210" y="273" text-anchor="middle" class="seal-word">freshproof</text>
+            <text x="210" y="292" text-anchor="middle" class="seal-sub">A CLEAN START, PROVEN</text>
+          </svg>
+          <div class="float-chip float-chip--warm">
+            <span class="fc-top">WARM <span class="fc-arrow">→</span> your machine</span>
+            <span class="fc-val"><span class="fc-check">✓</span> npm test <span class="fc-time">2.0s</span></span>
+          </div>
+          <div class="float-chip float-chip--cold">
+            <span class="fc-top fc-top--good">COLD <span class="fc-arrow">→</span> fresh clone</span>
+            <span class="fc-val"><span class="fc-check">✓</span> npm test <span class="fc-time">5.9s</span></span>
+          </div>
+          <span class="seal-caption">tracked files only · scrubbed env · temp HOME</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="idx">01</span><span class="rule" aria-hidden="true"></span>See it work</p>
+          <h2 id="demo-title">One repo. Two <em>verdicts.</em></h2>
+        </div>
+        <p class="section-lead">The same quickstart, run twice. Before the fix, a fresh clone dies on an undocumented variable. After it, a new contributor gets to green in 5.9 seconds.</p>
+      </div>
+
+      <div class="demo-shell reveal" style="--d:80ms">
+        <div class="demo-toolbar">
+          <div class="tabs" role="tablist" aria-label="freshproof output">
+            <button class="tab" type="button" role="tab" id="tab-before" aria-selected="true" aria-controls="panel-before" tabindex="0" data-tab="before">
+              <span class="tab-dot tab-dot--bad" aria-hidden="true"></span>Before
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-after" aria-selected="false" aria-controls="panel-after" tabindex="-1" data-tab="after">
+              <span class="tab-dot tab-dot--good" aria-hidden="true"></span>After the fix
+            </button>
+          </div>
+          <span class="demo-meta">real output · <code>examples/works-on-my-machine</code></span>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title" id="terminal-title">freshproof — before</span>
+            <span class="terminal-shell">bash</span>
+          </div>
+          <div class="terminal-body" id="panel-before" role="tabpanel" aria-labelledby="tab-before" tabindex="0">
+            <pre class="term-pre" aria-label="freshproof output before the fix"><span class="t-brand">freshproof</span> <span class="t-dim">0.1.0</span><span class="t-faint"> · </span><span class="t-warn">works-on-my-machine</span>
+<span class="t-dim">steps:</span> <span class="t-path">README.md</span><span class="t-faint"> › </span><span class="t-str">"Getting started"</span>
+
+  <span class="t-tag t-warm">WARM</span>  <span class="t-ok">✓</span> <span class="t-cmd">npm test</span>                              <span class="t-dur">2.0s</span>  <span class="t-muted">passes in your workspace</span>
+  <span class="t-tag t-cold">COLD</span>  <span class="t-bad">✗</span> <span class="t-cmd">npm test</span>                              <span class="t-dur">6.2s</span>  <span class="t-bad-soft">fails in a fresh clone</span>
+
+   <span class="t-step">1</span>  <span class="t-ok">✓</span>  <span class="t-cmd">npm install</span>              <span class="t-dur">4.2s</span>
+   <span class="t-step">2</span>  <span class="t-ok">✓</span>  <span class="t-cmd">cp .env.example .env</span>     <span class="t-dur">90ms</span>
+   <span class="t-step">3</span>  <span class="t-bad">✗</span>  <span class="t-cmd">npm test</span>                 <span class="t-dur">1.9s</span><span class="t-exit">  exit 1</span>
+        <span class="t-bad">Error: Missing required environment variable: API_BASE_URL</span>
+
+  <span class="t-verdict t-verdict--bad">✗ Works on your machine. Breaks on a fresh clone.</span>
+
+  <span class="t-head">Why it broke</span>
+  <span class="t-strong">Missing environment variable: API_BASE_URL</span>
+  <span class="t-body"><span class="t-code">`npm test`</span> needs <span class="t-code">`API_BASE_URL`</span>, but nothing in a fresh clone provides it.</span>
+
+  <span class="t-label">Required by code</span>          <span class="t-path">src/config.ts:9</span> reads <span class="t-code">`API_BASE_URL`</span>.
+  <span class="t-label">Hidden in your workspace</span>  <span class="t-code">`.env`</span> defines <span class="t-code">`API_BASE_URL`</span>, but it is gitignored — a fresh clone never gets it.
+  <span class="t-label">Undocumented</span>              <span class="t-code">`.env.example`</span> does not list <span class="t-code">`API_BASE_URL`</span>.
+  <span class="t-label">Not in the README</span>         The README never mentions <span class="t-code">`API_BASE_URL`</span>.
+  <span class="t-label">Warm workspace</span>            <span class="t-code">`npm test`</span> passes in your current workspace (2.0s) — <span class="t-warn">something local is hiding this failure.</span>
+
+  <span class="t-fix-head">Fix</span>
+  <span class="t-fix-num">1.</span> Add <span class="t-code">`API_BASE_URL=`</span> to <span class="t-code">`.env.example`</span> with a placeholder or comment.
+  <span class="t-fix-num">2.</span> Document <span class="t-code">`API_BASE_URL`</span> in the README quickstart.</pre>
+          </div>
+          <div class="terminal-body" id="panel-after" role="tabpanel" aria-labelledby="tab-after" tabindex="0" hidden>
+            <pre class="term-pre" aria-label="freshproof output after the fix"><span class="t-brand">freshproof</span> <span class="t-dim">0.1.0</span><span class="t-faint"> · </span><span class="t-warn">works-on-my-machine</span>
+<span class="t-dim">steps:</span> <span class="t-path">README.md</span><span class="t-faint"> › </span><span class="t-str">"Getting started"</span>
+
+  <span class="t-tag t-warm">WARM</span>  <span class="t-ok">✓</span> <span class="t-cmd">npm test</span>                              <span class="t-dur">2.0s</span>  <span class="t-ok-soft">passes in your workspace</span>
+  <span class="t-tag t-cold">COLD</span>  <span class="t-ok">✓</span> <span class="t-cmd">npm test</span>                              <span class="t-dur">5.9s</span>  <span class="t-ok-soft">passes in a fresh clone</span>
+
+   <span class="t-step">1</span>  <span class="t-ok">✓</span>  <span class="t-cmd">npm install</span>              <span class="t-dur">4.1s</span>
+   <span class="t-step">2</span>  <span class="t-ok">✓</span>  <span class="t-cmd">cp .env.example .env</span>     <span class="t-dur">96ms</span>
+   <span class="t-step">3</span>  <span class="t-ok">✓</span>  <span class="t-cmd">npm test</span>                 <span class="t-dur">1.8s</span>
+
+  <span class="t-verdict t-verdict--ok">✓ Onboarding verified — a new contributor is green in 5.9s.</span></pre>
+          </div>
+        </div>
+
+        <div class="demo-foot">
+          <div class="demo-legend" aria-label="Terminal color legend">
+            <span class="legend-item"><span class="legend-swatch legend-swatch--warm" aria-hidden="true"></span>WARM = your workspace</span>
+            <span class="legend-item"><span class="legend-swatch legend-swatch--cold" aria-hidden="true"></span>COLD = fresh clone</span>
+            <span class="legend-item"><span class="legend-swatch legend-swatch--ok" aria-hidden="true"></span>verified</span>
+            <span class="legend-item"><span class="legend-swatch legend-swatch--bad" aria-hidden="true"></span>broken</span>
+          </div>
+          <span class="scroll-hint">Swipe sideways inside the terminal to read the full diagnosis →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="problem" aria-labelledby="problem-title">
+    <div class="wrap problem-grid">
+      <div class="problem-copy reveal">
+        <p class="eyebrow"><span class="idx">02</span><span class="rule" aria-hidden="true"></span>The gap</p>
+        <h2 id="problem-title">Same repo. <em>Different reality.</em></h2>
+        <p class="lede">Your machine is a warm room: a gitignored <code>.env</code> that has been there since day one, a <code>node_modules</code> folder that remembers every install, and a few variables exported in your shell.</p>
+        <p>A fresh clone gets none of that. CI won’t catch it either — CI runs in a prepared runner with secrets already loaded, and it never follows your README.</p>
+        <p>So the first real test of your quickstart is a new contributor or an AI coding agent. Both hit the same wall, and neither knows what is hiding in your workspace.</p>
+        <p class="pull">“Works on my machine” was never a proof.</p>
+      </div>
+
+      <div class="gap-board reveal" style="--d:100ms" role="group" aria-label="What exists on your machine compared with what a fresh clone gets">
+        <div class="gap-head" aria-hidden="true"><span>Works on my machine</span><span>→</span><span>A fresh clone gets</span></div>
+        <div class="gap-row">
+          <span class="gap-side"><span class="gap-mark gap-mark--warm" aria-hidden="true">✓</span><span class="gap-text"><code>.env</code> present, gitignored</span></span>
+          <span class="gap-arrow" aria-hidden="true">→</span>
+          <span class="gap-side"><span class="gap-mark gap-mark--cold" aria-hidden="true">✗</span><span class="gap-text">missing</span></span>
+        </div>
+        <div class="gap-row">
+          <span class="gap-side"><span class="gap-mark gap-mark--warm" aria-hidden="true">✓</span><span class="gap-text">warm <code>node_modules/</code></span></span>
+          <span class="gap-arrow" aria-hidden="true">→</span>
+          <span class="gap-side"><span class="gap-mark gap-mark--cold" aria-hidden="true">✗</span><span class="gap-text">empty</span></span>
+        </div>
+        <div class="gap-row">
+          <span class="gap-side"><span class="gap-mark gap-mark--warm" aria-hidden="true">✓</span><span class="gap-text"><code>API_BASE_URL</code> exported</span></span>
+          <span class="gap-arrow" aria-hidden="true">→</span>
+          <span class="gap-side"><span class="gap-mark gap-mark--cold" aria-hidden="true">✗</span><span class="gap-text">scrubbed</span></span>
+        </div>
+        <div class="gap-row">
+          <span class="gap-side"><span class="gap-mark gap-mark--warm" aria-hidden="true">✓</span><span class="gap-text">CI runner, secrets preloaded</span></span>
+          <span class="gap-arrow" aria-hidden="true">→</span>
+          <span class="gap-side"><span class="gap-mark gap-mark--neutral" aria-hidden="true">–</span><span class="gap-text">README never runs</span></span>
+        </div>
+        <p class="gap-outcome"><span>→ New contributors get stuck.</span><span>→ AI agents get stuck too.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="idx">03</span><span class="rule" aria-hidden="true"></span>How it works</p>
+          <h2 id="how-title">From warm workspace to <em>proven clone.</em></h2>
+        </div>
+        <p class="section-lead">No guesswork and no hidden state. freshproof runs the same journey a new contributor would, then shows you exactly where it diverges.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li class="step">
+          <div class="step-top">
+            <span class="step-num">01</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5.5 5 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2 .9-3.4 2.4-4.7.2 1.5.8 2.4 1.7 2.8C10.4 8 10.2 5.4 12 3Z"/></svg></span>
+          </div>
+          <h3>Warm baseline</h3>
+          <p>Run your test command in your current workspace, with your environment. This is the “works on my machine” half.</p>
+          <span class="step-tag">runs in your workspace</span>
+        </li>
+        <li class="step">
+          <div class="step-top">
+            <span class="step-num">02</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span>
+          </div>
+          <h3>Clean copy</h3>
+          <p>Copy only what git would ship — tracked files, minus anything ignored. Point <code>HOME</code> at a temp dir and scrub the environment down to <code>PATH</code>, temp dirs, and OS essentials.</p>
+          <span class="step-tag">tracked files only · temp HOME · scrubbed env</span>
+        </li>
+        <li class="step">
+          <div class="step-top">
+            <span class="step-num">03</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4.5V9h4.5"/><path d="M10.5 9.2l4.8 2.8-4.8 2.8V9.2Z"/></svg></span>
+          </div>
+          <h3>Replay</h3>
+          <p>Run the setup commands from your README quickstart (or <code>freshproof.json</code>) in order, each with a timeout, then the test command. Long-running dev servers are skipped.</p>
+          <span class="step-tag">README.md › quickstart</span>
+        </li>
+        <li class="step">
+          <div class="step-top">
+            <span class="step-num">04</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h1.8l1.2-2.2 1.6 4.2 1.2-2h1.7"/></svg></span>
+          </div>
+          <h3>Diagnose</h3>
+          <p>If a step fails, compare the output with the code, <code>.env.example</code>, the README, ignored files in your workspace, and your shell exports. Then name what a newcomer is missing.</p>
+          <span class="step-tag">evidence, not guesses</span>
+        </li>
+      </ol>
+
+      <p class="quiet-note reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+        <span>Everything after the warm baseline happens in a temporary copy. Nothing is uploaded, no API key is needed, and the temp clone is deleted unless you pass <code>--keep</code>.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="what-it-finds" aria-labelledby="finds-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="idx">04</span><span class="rule" aria-hidden="true"></span>What it finds</p>
+          <h2 id="finds-title">Eight ways a fresh clone <em>breaks.</em></h2>
+        </div>
+        <p class="section-lead">When the cold run fails, freshproof reads the output and the repo around it, then points to the most likely cause with evidence.</p>
+      </div>
+
+      <div class="finds-grid reveal">
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M18.5 4.5L21 7"/></svg></span>
+            <span class="find-index">01</span>
+          </div>
+          <h3>Missing env var</h3>
+          <p>Code reads a variable that no clone can provide. freshproof names the variable and the exact <code>file:line</code> that needs it.</p>
+          <span class="find-signal">src/config.ts:9 · API_BASE_URL</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.4 4.2 9.5 6a14 14 0 0 1-2.5 3"/><path d="M6.3 7.7C4.3 9.2 3.1 11 2.5 12c1.1 1.8 4.5 6 9.5 6 1 0 2-.2 2.9-.5"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <span class="find-index">02</span>
+          </div>
+          <h3>Hidden in a gitignored <code>.env</code></h3>
+          <p>It exists in your workspace and is ignored by git, so every fresh clone starts without it.</p>
+          <span class="find-signal">.env · gitignored</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+            <span class="find-index">03</span>
+          </div>
+          <h3>Missing install step</h3>
+          <p>The quickstart jumps straight to <code>npm test</code> without installing dependencies first.</p>
+          <span class="find-signal">npm test → no npm install</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--cold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg></span>
+            <span class="find-index">04</span>
+          </div>
+          <h3>Missing global tool</h3>
+          <p>The README assumes a CLI the repo never installs, like <code>pnpm: command not found</code>.</p>
+          <span class="find-signal">command not found</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg></span>
+            <span class="find-index">05</span>
+          </div>
+          <h3>Gitignored file</h3>
+          <p>A file such as <code>secrets.json</code> is present on your disk and absent from the repo.</p>
+          <span class="find-signal">secrets.json · ignored</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--cold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+            <span class="find-index">06</span>
+          </div>
+          <h3>Runtime mismatch</h3>
+          <p>The clone runs a different Node version. freshproof points to <code>.nvmrc</code> or <code>engines</code> when they exist.</p>
+          <span class="find-signal">EBADENGINE · Node</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9.8 12.2a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.9-1.1 1.6"/><circle cx="12" cy="17.7" r=".6" fill="currentColor" stroke="none"/></svg></span>
+            <span class="find-index">07</span>
+          </div>
+          <h3>Missing script/file</h3>
+          <p>A <code>package.json</code> script or a file the README relies on isn’t actually in the repo.</p>
+          <span class="find-signal">package.json · missing script</span>
+        </article>
+        <article class="find-card">
+          <div class="find-top">
+            <span class="find-icon find-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+            <span class="find-index">08</span>
+          </div>
+          <h3>Timeout</h3>
+          <p>A setup step never exits — usually a dev server or watcher left running in the quickstart.</p>
+          <span class="find-signal">step exceeded timeout</span>
+        </article>
+      </div>
+
+      <p class="finds-foot reveal">Also catches missing dependencies, port conflicts, and network failures. Every report exports as Markdown (<code>--markdown</code>) or JSON (<code>--json</code>) for scripts, bots, and agents.</p>
+    </div>
+  </section>
+
+  <section class="section" id="ci" aria-labelledby="ci-title">
+    <div class="wrap ci-grid">
+      <div class="ci-copy reveal">
+        <p class="eyebrow"><span class="idx">05</span><span class="rule" aria-hidden="true"></span>CI for onboarding</p>
+        <h2 id="ci-title">Put a fresh clone on <em>every PR.</em></h2>
+        <p>One workflow turns onboarding into a check. Every pull request runs freshproof in a clean copy, posts or updates a single PR comment with the warm/fresh verdict, writes the job summary, and fails the job if a fresh clone is broken.</p>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg><span>One PR comment, updated in place on every push.</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg><span>Warm vs. fresh verdict, right where the change is reviewed.</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg><span>A red check when a new contributor would be stuck.</span></li>
+        </ul>
+        <p class="ci-scaffold">Generate it with <code>freshproof init --workflow</code>, or add the skill too with <code>--workflow --skill</code>.</p>
+      </div>
+
+      <div class="code-window reveal" style="--d:100ms">
+        <div class="code-head">
+          <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+          <span class="file-name">.github/workflows/freshproof.yml</span>
+          <button class="copy-btn" type="button" data-copy-target="workflow-code" aria-label="Copy workflow YAML">
+            <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="5.2" width="8" height="8" rx="1.8"/><path d="M3.4 10.6V4.9A1.9 1.9 0 0 1 5.3 3h5.3"/></svg>
+            <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <div class="code-scroll" tabindex="0" role="region" aria-label="GitHub Actions workflow YAML">
+<pre><code id="workflow-code"><span class="y-key">name:</span> <span class="y-val">freshproof</span>
+
+<span class="y-key">on:</span>
+  <span class="y-key">pull_request:</span>
+  <span class="y-key">push:</span>
+    <span class="y-key">branches:</span> [<span class="y-str">main</span>]
+
+<span class="y-key">permissions:</span>
+  <span class="y-key">contents:</span> <span class="y-val">read</span>
+  <span class="y-key">pull-requests:</span> <span class="y-val">write</span>
+
+<span class="y-key">jobs:</span>
+  <span class="y-key">fresh-clone:</span>
+    <span class="y-key">runs-on:</span> <span class="y-val">ubuntu-latest</span>
+    <span class="y-key">steps:</span>
+      - <span class="y-key">uses:</span> <span class="y-use">actions/checkout@v4</span>
+      - <span class="y-key">uses:</span> <span class="y-use">anshkatyan749-ui/freshproof@v1</span>
+        <span class="y-key">with:</span>
+          <span class="y-key">timeout:</span> <span class="y-str">"300"</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agents" aria-labelledby="agents-title">
+    <div class="wrap">
+      <div class="agents-panel reveal">
+        <div class="agents-grid">
+          <div class="agent-copy">
+            <p class="eyebrow"><span class="idx">06</span><span class="rule" aria-hidden="true"></span>Built for agents</p>
+            <h2 id="agents-title">Agents that leave onboarding <em>greener.</em></h2>
+            <p>The same wall that stops a new contributor stops a coding agent. <code>freshproof init --skill</code> installs an agent skill into <code>.claude/skills</code> and <code>.agents/skills</code>, so setup work ends with a verified clone — not a hopeful summary.</p>
+            <div class="cmd-bar">
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <code id="skill-cmd">freshproof init --skill</code>
+              <button class="copy-btn" type="button" data-copy-target="skill-cmd" aria-label="Copy skill install command">
+                <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="5.2" width="8" height="8" rx="1.8"/><path d="M3.4 10.6V4.9A1.9 1.9 0 0 1 5.3 3h5.3"/></svg>
+                <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="skill-paths" aria-label="Installed skill paths">
+              <div class="skill-path"><span class="tick" aria-hidden="true"></span><span>.claude/skills/freshproof/SKILL.md</span></div>
+              <div class="skill-path"><span class="tick" aria-hidden="true"></span><span>.agents/skills/freshproof/SKILL.md</span></div>
+            </div>
+            <div class="agent-chips" aria-label="Works with">
+              <span class="agent-chip"><span class="chip-mark chip-mark--amber" aria-hidden="true"></span>Claude Code</span>
+              <span class="agent-chip"><span class="chip-mark chip-mark--cold" aria-hidden="true"></span>Cursor</span>
+              <span class="agent-chip"><span class="chip-mark chip-mark--green" aria-hidden="true"></span>Codex</span>
+              <span class="agent-chip"><span class="chip-mark chip-mark--coral" aria-hidden="true"></span>Gemini CLI</span>
+              <span class="agent-chip"><span class="chip-mark chip-mark--neutral" aria-hidden="true"></span>Any shell agent</span>
+            </div>
+          </div>
+
+          <div class="loop-card">
+            <div class="loop-head">
+              <p class="eyebrow">The agent loop</p>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4.5V9h4.5"/></svg>
+            </div>
+            <ol class="loop-list">
+              <li class="loop-step">
+                <span class="loop-num" aria-hidden="true">01</span>
+                <div><h3>Edit</h3><p>The agent changes dependencies, scripts, env vars, or setup docs.</p></div>
+              </li>
+              <li class="loop-step">
+                <span class="loop-num" aria-hidden="true">02</span>
+                <div><h3>Run</h3><p>Before calling it done, it runs <code>npx freshproof --json</code>.</p></div>
+              </li>
+              <li class="loop-step">
+                <span class="loop-num" aria-hidden="true">03</span>
+                <div><h3>Fix the cause</h3><p>It follows the diagnosis — adds the variable to <code>.env.example</code>, documents it, adds the missing install step — and never weakens the check.</p></div>
+              </li>
+              <li class="loop-step">
+                <span class="loop-num" aria-hidden="true">04</span>
+                <div><h3>Repeat</h3><p>It re-runs until freshproof reports <strong>Onboarding verified</strong>.</p></div>
+              </li>
+            </ol>
+            <p class="loop-quote">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.8c0 4.6-3 7.9-7.5 9.2-4.5-1.3-7.5-4.6-7.5-9.2V6L12 3Z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.8"/></svg>
+              Fix the onboarding. Never weaken the check.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="doctor" aria-labelledby="doctor-title">
+    <div class="wrap doctor-grid">
+      <div class="doctor-copy reveal">
+        <p class="eyebrow"><span class="idx">07</span><span class="rule" aria-hidden="true"></span>Static audit</p>
+        <h2 id="doctor-title">Catch the gaps before a <em>newcomer</em> does.</h2>
+        <p><code>freshproof doctor</code> is a static onboarding audit: seven checks, one readiness score, and it runs nothing. It reads the repo — not your shell — so it is safe to run anywhere, anytime.</p>
+        <ul class="check-chips" aria-label="Seven static checks">
+          <li>README</li>
+          <li>Quickstart</li>
+          <li>Install step</li>
+          <li>Test command</li>
+          <li>Lockfile</li>
+          <li>Runtime pin</li>
+          <li>Env template</li>
+        </ul>
+        <p class="doctor-strict">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4Z"/><path d="M12 10v4M12 17.2v.2"/></svg>
+          <span><code>freshproof doctor --strict</code> exits <code>1</code> on any warning, so the audit can double as a lightweight CI gate.</span>
+        </p>
+      </div>
+
+      <div class="doctor-card reveal" style="--d:100ms" role="group" aria-labelledby="doctor-card-title">
+        <div class="doctor-head">
+          <div>
+            <span class="doctor-kicker">Onboarding readiness</span>
+            <h3 id="doctor-card-title">acme/widgets</h3>
+            <span class="doctor-repo">static audit · 7 checks · 0 commands run</span>
+          </div>
+          <div class="score-ring" role="img" aria-label="Onboarding readiness: 71 percent, 5 of 7 checks passing">
+            <div class="score-inner" aria-hidden="true">
+              <span class="score-percent">71%</span>
+              <span class="score-frac">5 of 7</span>
+            </div>
+          </div>
+        </div>
+        <ul class="doctor-list">
+          <li class="doctor-item">
+            <span class="doctor-badge doctor-badge--ok" aria-hidden="true">✓</span>
+            <div class="doctor-body"><strong>README</strong><span>README.md found</span></div>
+          </li>
+          <li class="doctor-item">
+            <span class="doctor-badge doctor-badge--ok" aria-hidden="true">✓</span>
+            <div class="doctor-body"><strong>Quickstart</strong><span>3 runnable commands in README.md</span></div>
+          </li>
+          <li class="doctor-item">
+            <span class="doctor-badge doctor-badge--ok" aria-hidden="true">✓</span>
+            <div class="doctor-body"><strong>Install step</strong><span>Quickstart installs dependencies (npm ci)</span></div>
+          </li>
+          <li class="doctor-item">
+            <span class="doctor-badge doctor-badge--ok" aria-hidden="true">✓</span>
+            <div class="doctor-body"><strong>Test command</strong><span>npm test</span></div>
+          </li>
+          <li class="doctor-item">
+            <span class="doctor-badge doctor-badge--ok" aria-hidden="true">✓</span>
+            <div class="doctor-body"><strong>Lockfile</strong><span>package-lock.json committed</span></div>
+          </li>
+          <li class="doctor-item doctor-item--warn">
+            <span class="doctor-badge doctor-badge--warn" aria-hidden="true">!</span>
+            <div class="doctor-body"><strong>Runtime pin</strong><span>Runtime version is not pinned — add .nvmrc or package.json#engines</span></div>
+          </li>
+          <li class="doctor-item doctor-item--warn">
+            <span class="doctor-badge doctor-badge--warn" aria-hidden="true">!</span>
+            <div class="doctor-body"><strong>Env template</strong><span>2 variables missing from .env.example: DATABASE_URL, STRIPE_KEY</span></div>
+          </li>
+        </ul>
+        <div class="doctor-foot">
+          <span>--strict exits 1 on warnings</span>
+          <span>nothing executed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-side reveal">
+        <p class="eyebrow"><span class="idx">08</span><span class="rule" aria-hidden="true"></span>FAQ</p>
+        <h2 id="faq-title">Questions, <em>answered.</em></h2>
+        <p>What freshproof touches, what it does not, and why it belongs next to CI — not instead of it.</p>
+        <a class="faq-source" href="https://github.com/anshkatyan749-ui/freshproof#readme" target="_blank" rel="noopener noreferrer">
+          Read the full README on GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+          <span class="sr-only"> (opens in new tab)</span>
+        </a>
+      </div>
+
+      <div class="faq-list reveal" style="--d:80ms">
+        <details class="faq-item" open>
+          <summary>
+            <span>Does it modify my working tree?</span>
+            <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+          </summary>
+          <p class="faq-answer">Only the warm baseline runs in your workspace, and it only runs your test command. Everything else happens in a temporary copy that is removed afterwards unless you pass <code>--keep</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Is it a sandbox?</span>
+            <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+          </summary>
+          <p class="faq-answer">No. It is a clean copy with a temporary <code>HOME</code> and a scrubbed environment, but it still executes your repo’s own setup commands and tests — the same trust as running that project’s tests. For untrusted code, use a container or VM.</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>How is it different from CI?</span>
+            <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+          </summary>
+          <p class="faq-answer">CI proves the code works in a prepared runner with secrets already configured. freshproof proves a newcomer can reach green from a clean clone using only what the repo ships and what the README says. Keep CI; add freshproof for the onboarding path — or run the GitHub Action on every PR.</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>What if there is no README quickstart?</span>
+            <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+          </summary>
+          <p class="faq-answer">freshproof falls back to auto-detected install and test commands for your stack and flags that the README has no runnable quickstart. Run <code>freshproof init</code> to write an explicit <code>freshproof.json</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Does it need an API key?</span>
+            <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span>
+          </summary>
+          <p class="faq-answer">No. It runs locally, uses no API key, and uploads nothing. The diagnosis comes from the failing output, your repo, and your local environment.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer" aria-label="Site footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="freshproof home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="#73e8a6"/>
+            <path d="M10 8.5v10.7a2.3 2.3 0 0 0 2.3 2.3h9.8" fill="none" stroke="#07140d" stroke-width="2.3" stroke-linecap="round" opacity=".65"/>
+            <path d="M12.8 16.4l3.9 3.9 8-9.5" fill="none" stroke="#07140d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>freshproof</span>
+        </a>
+        <p>Prove your project works from a fresh clone — before a new contributor finds out it doesn’t.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Explore</p>
+        <ul class="footer-links">
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#what-it-finds">What it finds</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Project</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/anshkatyan749-ui/freshproof" target="_blank" rel="noopener noreferrer">GitHub repository<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://github.com/anshkatyan749-ui/freshproof/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://github.com/anshkatyan749-ui" target="_blank" rel="noopener noreferrer">Built by Ansh Katyan<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Run it</p>
+        <p class="footer-run-note">One command. No config. No API key.</p>
+        <div class="footer-cmd">
+          <code id="footer-cmd">npx freshproof</code>
+          <button class="copy-btn copy-btn--icon" type="button" data-copy-target="footer-cmd" aria-label="Copy npx freshproof">
+            <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="5.2" width="8" height="8" rx="1.8"/><path d="M3.4 10.6V4.9A1.9 1.9 0 0 1 5.3 3h5.3"/></svg>
+            <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4l3.1 3.1 6.5-7.2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 freshproof · MIT License</span>
+      <span class="footer-tagline">Works on your machine. <span class="green">Works on a fresh clone, too.</span></span>
+    </div>
+  </div>
+</footer>
+
+<span class="sr-only" role="status" aria-live="polite" id="copy-status"></span>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var header = document.getElementById('site-header');
+  var progress = document.getElementById('scroll-progress');
+  var scrollTicking = false;
+
+  function updateScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+    if (progress) {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 1;
+      progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    scrollTicking = false;
+  }
+
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScroll);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateScroll();
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-tab]'));
+  var panels = {
+    before: document.getElementById('panel-before'),
+    after: document.getElementById('panel-after')
+  };
+  var terminalTitle = document.getElementById('terminal-title');
+
+  function selectTab(name, shouldFocus) {
+    tabs.forEach(function (tab) {
+      var active = tab.getAttribute('data-tab') === name;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
+      if (active && shouldFocus) tab.focus();
+    });
+    Object.keys(panels).forEach(function (key) {
+      if (panels[key]) panels[key].hidden = key !== name;
+    });
+    if (terminalTitle) {
+      terminalTitle.textContent = name === 'after' ? 'freshproof — after' : 'freshproof — before';
+    }
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      selectTab(tab.getAttribute('data-tab'), false);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        event.preventDefault();
+        selectTab(tabs[next].getAttribute('data-tab'), true);
+      }
+    });
+  });
+
+  var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+  var copyStatus = document.getElementById('copy-status');
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function announce(message) {
+    if (!copyStatus) return;
+    copyStatus.textContent = '';
+    window.setTimeout(function () {
+      copyStatus.textContent = message;
+    }, 30);
+  }
+
+  copyButtons.forEach(function (button) {
+    var label = button.querySelector('.copy-label');
+    var originalLabel = label ? label.textContent : '';
+    var originalAria = button.getAttribute('aria-label');
+    var resetTimer = null;
+
+    button.addEventListener('click', function () {
+      var target = document.getElementById(button.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = target.textContent || '';
+      copyText(text).then(function (ok) {
+        if (label) label.textContent = ok ? 'Copied' : 'Copy failed';
+        button.classList.toggle('is-copied', ok);
+        button.classList.toggle('is-failed', !ok);
+        if (originalAria) button.setAttribute('aria-label', ok ? 'Copied to clipboard' : 'Copy failed');
+        announce(ok ? 'Copied to clipboard.' : 'Could not copy automatically. Select the text and copy it manually.');
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          if (label) label.textContent = originalLabel;
+          button.classList.remove('is-copied', 'is-failed');
+          if (originalAria) button.setAttribute('aria-label', originalAria);
+        }, 1900);
+      });
+    });
+  });
+
+  var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(function (item) {
+      item.classList.add('is-visible');
+    });
+  } else {
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    revealItems.forEach(function (item) {
+      observer.observe(item);
+    });
+  }
+})();
+</script>
+</body>
+</html>
