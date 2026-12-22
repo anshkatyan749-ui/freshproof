@@ -289,6 +289,18 @@ function commandsFromBlock(block, repoName) {
     const commands = joined.map((line) => classifyCommand(line, repoName));
     return { commands, accepted: true };
 }
+function isConsumerInstall(command, names) {
+    const m = /^(?:npm\s+(?:install|i|add)|yarn\s+add|pnpm\s+add|bun\s+add|pip3?\s+install|python3?\s+-m\s+pip\s+install|go\s+install|cargo\s+install|gem\s+install|composer\s+require)\s+(.+)$/.exec(command.trim());
+    if (!m || !m[1])
+        return false;
+    const args = m[1].split(/\s+/).filter((a) => !a.startsWith("-"));
+    if (args.length === 0)
+        return false;
+    return args.some((arg) => {
+        const pkg = arg.replace(/(.)[@<>=!~].*$/, "$1").toLowerCase();
+        return pkg.length > 0 && names.includes(pkg);
+    });
+}
 function scoreSection(section, commands) {
     let score = 0;
     if (STRONG_HEADING.test(section.heading))
@@ -305,7 +317,7 @@ function scoreSection(section, commands) {
     }
     return score;
 }
-export function extractFromReadme(markdown, repoName) {
+export function extractFromReadme(markdown, repoName, packageName) {
     const empty = { file: null, section: null, commands: [], devCommands: [], skipped: [] };
     const taggedBlocks = extractBlocks(markdown, 0, markdown.split("\n").length).filter((b) => /\bfreshproof\b/i.test(b.info));
     if (taggedBlocks.length > 0) {
@@ -340,6 +352,13 @@ export function extractFromReadme(markdown, repoName) {
         const runnable = commands.filter((c) => c.kind === "run");
         if (runnable.length === 0)
             continue;
+        const unscoped = packageName?.replace(/^@[^/]+\//, "");
+        const consumerNames = [packageName, unscoped, repoName]
+            .filter((n) => typeof n === "string" && n.length > 0)
+            .map((n) => n.toLowerCase());
+        if (/^install/i.test(section.heading) && !STRONG_HEADING.test(section.heading) && runnable.every((c) => isConsumerInstall(c.command, consumerNames))) {
+            continue;
+        }
         const score = scoreSection(section, commands);
         if (best === null || score > best.score) {
             best = { section, commands, score };
@@ -377,6 +396,15 @@ export function readReadme(cwd, repoName) {
     catch {
         return { file, section: null, commands: [], devCommands: [], skipped: [] };
     }
-    const extraction = extractFromReadme(markdown, repoName);
+    let packageName;
+    try {
+        const pkg = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8"));
+        if (typeof pkg.name === "string")
+            packageName = pkg.name;
+    }
+    catch {
+        packageName = undefined;
+    }
+    const extraction = extractFromReadme(markdown, repoName, packageName);
     return { ...extraction, file };
 }

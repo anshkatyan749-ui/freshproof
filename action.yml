@@ -34,5 +34,5 @@ outputs:
     description: Time to green on a fresh clone, in milliseconds
 
 runs:
-  using: node20
+  using: node24
   main: dist/action.js

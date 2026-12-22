@@ -16,5 +16,5 @@ export interface ClassifiedCommand {
     reason?: string;
 }
 export declare function classifyCommand(raw: string, repoName?: string): ClassifiedCommand;
-export declare function extractFromReadme(markdown: string, repoName?: string): ReadmeExtraction;
+export declare function extractFromReadme(markdown: string, repoName?: string, packageName?: string): ReadmeExtraction;
 export declare function readReadme(cwd: string, repoName?: string): ReadmeExtraction;

@@ -100,6 +100,34 @@ test("prefers blocks tagged freshproof", () => {
   assert.deepEqual(result.commands, ["pnpm install --frozen-lockfile", "pnpm test"]);
 });
 
+test("skips consumer-facing Installation sections that install the package itself", () => {
+  const md = [
+    "# slugify",
+    "",
+    "## Installation",
+    "",
+    "```bash",
+    "npm install slugify",
+    "```",
+    "",
+    "## Development",
+    "",
+    "```bash",
+    "npm ci",
+    "npm test",
+    "```",
+  ].join("\n");
+  const result = extractFromReadme(md, "slugify", "slugify");
+  assert.equal(result.section, "Development");
+  assert.deepEqual(result.commands, ["npm ci", "npm test"]);
+});
+
+test("returns nothing when only a consumer Installation section exists", () => {
+  const md = ["# slugify", "", "## Installation", "", "```bash", "npm install slugify", "```"].join("\n");
+  const result = extractFromReadme(md, "slugify", "slugify");
+  assert.equal(result.commands.length, 0);
+});
+
 test("returns nothing when no setup section exists", () => {
   const md = ["# Library", "", "## Usage", "", "```js", "lib.run()", "```"].join("\n");
   const result = extractFromReadme(md);
